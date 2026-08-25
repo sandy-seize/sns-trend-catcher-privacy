@@ -87,10 +87,11 @@
             <li><a href="#s2">2. 숨겨진 정보를 우회하지 않습니다</a></li>
             <li><a href="#s3">3. 정보의 사용·저장</a></li>
             <li><a href="#s4">4. 제3자 제공</a></li>
-            <li><a href="#s5">5. 동작 시점</a></li>
-            <li><a href="#s6">6. 이용자의 책임</a></li>
-            <li><a href="#s7">7. 사용 범위</a></li>
-            <li><a href="#s8">8. 문의</a></li>
+            <li><a href="#s5">5. 사이트 접근 권한</a></li>
+            <li><a href="#s6">6. 동작 시점</a></li>
+            <li><a href="#s7">7. 이용자의 책임</a></li>
+            <li><a href="#s8">8. 사용 범위</a></li>
+            <li><a href="#s9">9. 문의</a></li>
             <li><a href="#en">English</a></li>
           </ol>
         </aside>
@@ -187,14 +188,28 @@
             않습니다.
           </p>
 
-          <h2 id="s5">5. 동작 시점</h2>
+          <h2 id="s5">5. 사이트 접근 권한</h2>
+          <p>
+            본 익스텐션은 <strong>설치만으로는 어떤 사이트에도 접근하지 않습니다.</strong>
+            다섯 플랫폼(TikTok · Instagram · YouTube · X · 네이버)의 접근 권한은 전부
+            <strong>선택적(optional)</strong>이며, 사용자가 팝업에서 그 플랫폼을 켜는
+            순간에만 해당 사이트의 접근을 요청합니다. 켜지 않은 플랫폼의 주소는 요청조차
+            하지 않습니다.
+          </p>
+          <p>
+            부여한 권한은 팝업의 <strong>톱니 버튼</strong>이나 크롬 설정에서 언제든 해제할 수
+            있습니다. 해제하면 그 플랫폼은 수집에서 건너뛰며, 팝업 목록에
+            <strong>허용 필요</strong>로 표시됩니다.
+          </p>
+
+          <h2 id="s6">6. 동작 시점</h2>
           <p>
             사용자가 &ldquo;수집 실행&rdquo;을 누른 때만 동작합니다. 백그라운드 자동 폴링이
             없습니다. 수집 중에는 별도의 수집 창이 잠깐 나타났다 닫히며(포커스를 빼앗지 않습니다),
             이 창은 사용자가 요청한 공개 검색·프로필 페이지를 읽기 위한 용도로만 쓰입니다.
           </p>
 
-          <h2 id="s6">6. 수집한 컨택 정보를 쓰는 사람의 책임</h2>
+          <h2 id="s7">7. 수집한 컨택 정보를 쓰는 사람의 책임</h2>
           <p>
             본 익스텐션은 공개된 컨택 정보를 모아 보여 줄 뿐이며, 그 정보를 이용한 연락은 전적으로
             사용자의 책임입니다. 수집한 이메일로 아웃리치를 보낼 경우
@@ -203,13 +218,13 @@
             준수해야 합니다.
           </p>
 
-          <h2 id="s7">7. 사용 범위</h2>
+          <h2 id="s8">8. 사용 범위</h2>
           <p>
             본 익스텐션은 사내 시딩 실무용으로 만들어졌으며 Chrome Web Store 에
             <strong>비공개(Unlisted)</strong> 로 게시됩니다.
           </p>
 
-          <h2 id="s8">8. 문의</h2>
+          <h2 id="s9">9. 문의</h2>
           <p><a href="mailto:artaroam3@gmail.com">artaroam3@gmail.com</a></p>
 
           <hr class="doc-divider" />
@@ -221,6 +236,14 @@
               Catch Cat builds influencer seeding contact lists. It is fully standalone and
               <strong>sends collected data to no external server</strong> — there is no server, and
               the extension declares no external origins.
+            </p>
+            <p>
+              <strong>Site access is entirely optional.</strong> Installing the extension grants
+              access to no site at all. It requests access to a platform (TikTok, Instagram,
+              YouTube, X, Naver) only at the moment you enable that platform in the popup, and
+              you can revoke it at any time from the popup's gear button or Chrome settings.
+              A revoked platform is skipped during collection and shown as
+              &ldquo;허용 필요&rdquo; (permission needed) in the list.
             </p>
             <p>
               <strong>Disclosure:</strong> results include creators' <strong>email addresses</strong>,
