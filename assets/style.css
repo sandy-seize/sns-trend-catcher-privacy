@@ -71,6 +71,8 @@ body {
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* 더블탭 확대 차단. iOS 는 접근성상 핀치줌을 막지 않는다(의도된 동작). */
+  touch-action: manipulation;
   width: 100%;
   overflow-x: hidden;
   overflow-x: clip;
@@ -193,8 +195,9 @@ code {
   .eyebrow .dot { margin-top: 0; }
 
   .brand-text { display: none; }
-  .brand { margin-right: 12px; }
-  .site-head .wrap { gap: 8px; }
+  /* margin-right:auto 를 유지해야 아이콘과 네비가 양끝으로 갈린다 */
+  .brand { margin-right: auto; }
+  .site-head .wrap { gap: 12px; }
   .nav a { padding: 8px 8px; font-size: 13px; }
   .nav-social { width: 30px; height: 30px; margin-left: 2px; }
 }
