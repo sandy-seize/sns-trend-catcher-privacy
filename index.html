@@ -3,89 +3,540 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SNS Trend Catcher — 개인정보처리방침 / Privacy Policy</title>
-    <style>
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-        max-width: 720px;
-        margin: 0 auto;
-        padding: 40px 20px 80px;
-        color: #2c2429;
-        line-height: 1.7;
-      }
-      h1 { font-size: 24px; }
-      h2 { font-size: 18px; margin-top: 32px; }
-      .muted { color: #8a7f85; font-size: 14px; }
-      code { background: #f5eef1; padding: 1px 5px; border-radius: 4px; }
-    </style>
+    <title>Catcher Tools — SNS Trend Catcher & Catch Cat</title>
+    <meta name="description" content="키워드 하나로 소셜 트렌드와 시딩 후보 크리에이터를 잡아오는 크롬 확장 두 개. 서버 없이 내 브라우저 안에서만 돌고, 결과는 CSV로 나옵니다." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="assets/cat.png" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script>document.documentElement.classList.add("js-reveal");</script>
+    <link rel="canonical" href="https://catcher-tools.vercel.app/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Catcher Tools" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Catcher Tools" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://catcher-tools.vercel.app/" />
+    <meta property="og:title" content="Catcher Tools — 키워드 하나 던지면, 캐처들이 물어옵니다" />
+    <meta property="og:description" content="키워드 하나로 소셜 트렌드와 시딩 후보 크리에이터를 잡아오는 크롬 확장 두 개. 서버 없이 내 브라우저 안에서만 돌고, 결과는 CSV로 나옵니다." />
+    <meta property="og:image" content="https://catcher-tools.vercel.app/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Catcher Tools — 키워드 하나 던지면, 캐처들이 물어옵니다" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Catcher Tools — 키워드 하나 던지면, 캐처들이 물어옵니다" />
+    <meta name="twitter:description" content="키워드 하나로 소셜 트렌드와 시딩 후보 크리에이터를 잡아오는 크롬 확장 두 개. 서버 없이 내 브라우저 안에서만 돌고, 결과는 CSV로 나옵니다." />
+    <meta name="twitter:image" content="https://catcher-tools.vercel.app/assets/og.png" />
+    <meta name="twitter:image:alt" content="Catcher Tools — 키워드 하나 던지면, 캐처들이 물어옵니다" />
+
+    <link rel="apple-touch-icon" href="assets/cat.png" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://catcher-tools.vercel.app/#website",
+      "url": "https://catcher-tools.vercel.app/",
+      "name": "Catcher Tools",
+      "description": "서버 없이 브라우저 안에서만 도는 크롬 수집 확장 두 개.",
+      "inLanguage": "ko-KR"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "SNS Trend Catcher",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Chrome",
+      "softwareVersion": "0.6.10",
+      "description": "키워드 하나로 X·Reddit·YouTube·샤오홍슈·TikTok·Instagram 을 한·영·중 동시 검색해 공개 게시물을 CSV 로 내보내는 크롬 확장.",
+      "url": "https://catcher-tools.vercel.app/#sns-trend-catcher",
+      "privacyPolicy": "https://catcher-tools.vercel.app/privacy/sns-trend-catcher.html",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Catch Cat",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Chrome",
+      "softwareVersion": "0.1.0",
+      "description": "키워드로 TikTok·Instagram·YouTube·X·네이버에서 시딩 후보 크리에이터를 찾아 공개 컨택 이메일까지 붙여 CSV 로 내보내는 크롬 확장.",
+      "url": "https://catcher-tools.vercel.app/#catch-cat",
+      "privacyPolicy": "https://catcher-tools.vercel.app/privacy/catch-cat.html",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    }
+  ]
+}
+</script>
   </head>
   <body>
-    <h1>SNS Trend Catcher — 개인정보처리방침</h1>
-    <p class="muted">최종 업데이트: 2026-06-09 · 버전 0.3.0</p>
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
 
-    <p>
-      SNS Trend Catcher(이하 "본 익스텐션")는 <strong>완전 독립형</strong>으로 동작하며,
-      수집한 데이터를 <strong>어떤 외부 서버로도 전송하지 않습니다.</strong>
-    </p>
+    <header class="site-head" id="siteHead">
+      <div class="wrap">
+        <a class="brand" href="./">
+          <img class="brand-mark" src="assets/cat.png" alt="" />
+          <span class="brand-text">Catcher Tools</span>
+        </a>
+        <nav class="nav" aria-label="주요">
+          <a href="#sns-trend-catcher">SNS Trend Catcher</a>
+          <a href="#catch-cat">Catch Cat</a>
+          <a class="nav-social" href="https://www.linkedin.com/in/seun-park-ux?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.59 0 4.25 2.36 4.25 5.44v6.3zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+        </nav>
+      </div>
+    </header>
 
-    <h2>1. 수집하는 정보</h2>
-    <p>
-      사용자가 팝업에서 "수집 실행"을 직접 누른 시점에만, 입력한 키워드로 검색된
-      <strong>X · Reddit 의 공개 게시물 메타데이터</strong>(게시물 URL, 제목·본문 텍스트,
-      공개 작성자 핸들, 공개 메트릭(좋아요·조회수·score), 발행 시각)를 읽습니다.
-      비공개 콘텐츠·DM·계정 정보·로그인 토큰은 접근하지 않습니다.
-    </p>
+    <main id="main">
+      <!-- ================= HERO ================= -->
+      <section class="hero">
+        <div class="hero-bg" id="heroBg" aria-hidden="true">
+          <span class="blob blob-1"></span>
+          <span class="blob blob-2"></span>
+          <span class="blob blob-3"></span>
+          <span class="blob blob-4"></span>
+        </div>
+        <div class="wrap">
+         <div class="hero-inner">
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Business Development · Internal Tool Lab</span>
+          <h1>
+            키워드 하나 던지면,<br />
+            <span class="grad">캐처들이 물어옵니다.</span>
+          </h1>
+          <p class="hero-lede">
+            소셜 트렌드와 시딩 후보 크리에이터를 잡아오는 크롬 확장 두 개.
+            서버도 API 키도 없이 <strong>내 브라우저 안에서만</strong> 돌고,
+            결과는 화면과 CSV로 내 손에 남습니다.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#products">제품 살펴보기</a>
+            <a class="btn btn-ghost" href="#privacy">개인정보처리방침</a>
+          </div>
+          <div class="hero-meta">
+            <span><span class="dot pink" aria-hidden="true"></span> SNS Trend Catcher · 트렌드 수집</span>
+            <span><span class="dot violet" aria-hidden="true"></span> Catch Cat · 시딩 컨택 리스트</span>
+          </div>
+         </div>
+        </div>
+      </section>
 
-    <h2>2. 정보의 사용·저장</h2>
-    <ul>
-      <li>읽어온 게시물은 <strong>사용자 기기 안에서만</strong> 처리되어 팝업에 표시됩니다.</li>
-      <li>사용자가 명시적으로 "CSV 다운로드"를 누르면, 그 결과가 사용자 기기에 CSV 파일로 저장됩니다.</li>
-      <li>임계치 등 옵션 값은 <code>chrome.storage.local</code>(사용자 기기)에만 저장됩니다.</li>
-    </ul>
+      <!-- ================= 원칙 ================= -->
+      <section class="section tinted">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="section-label">공통 원칙</p>
+            <h2>두 개의 확장, 하나의 원칙</h2>
+            <p class="section-lede">
+              수집 도구의 신뢰는 기능이 아니라 <strong>데이터가 어디로 가는가</strong>에서 나옵니다.
+              두 확장 모두 같은 선을 지킵니다.
+            </p>
+          </div>
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-ico" aria-hidden="true">🔒</div>
+              <h3>서버가 없다</h3>
+              <p>
+                보낼 곳 자체가 없습니다. 개발자 서버도, 분석 도구도, 광고 SDK도, 텔레메트리도
+                넣지 않았습니다. 전송이 불가능한 구조입니다.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-ico" aria-hidden="true">👆</div>
+              <h3>눌러야 움직인다</h3>
+              <p>
+                백그라운드 자동 폴링이 없습니다. 사용자가 &ldquo;수집 실행&rdquo;을 누른
+                그 시점에만 공개 검색 페이지를 읽습니다.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-ico" aria-hidden="true">📄</div>
+              <h3>결과는 내 손에</h3>
+              <p>
+                수집 결과는 기기 안에서 처리돼 화면에 표시되고, 직접 내보내기를 누를 때만
+                CSV 파일로 저장됩니다.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-    <h2>3. 정보의 전송·공유</h2>
-    <p>
-      <strong>없습니다.</strong> 본 익스텐션은 개발자 또는 제3자의 서버로 어떤 데이터도 전송하지 않으며,
-      데이터를 판매·중개·공유하지 않습니다. 외부 분석 도구·광고 SDK·텔레메트리를 일절 포함하지 않습니다.
-      신용도 판단이나 대출 목적으로 데이터를 사용·전송하지 않습니다.
-    </p>
+      <!-- ================= 제품 ================= -->
+      <section class="section" id="products">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="section-label">제품</p>
+            <h2>무엇을 잡아오느냐가 다릅니다</h2>
+            <p class="section-lede">
+              하나는 <strong>무슨 이야기가 도는지</strong>를, 다른 하나는
+              <strong>누구에게 연락할지</strong>를 잡아옵니다.
+            </p>
+          </div>
 
-    <h2>4. 권한</h2>
-    <ul>
-      <li><code>storage</code> — 임계치 옵션을 기기에 저장</li>
-      <li><code>scripting</code>, <code>https://x.com/*</code> — X 검색 페이지에서 공개 게시물 추출</li>
-      <li><code>https://www.reddit.com/*</code> — Reddit 공식 search.json 호출</li>
-    </ul>
+          <!-- ---- SNS Trend Catcher ---- -->
+          <article
+            class="product"
+            id="sns-trend-catcher"
+            style="--brand-c: var(--sns); --tint: var(--sns-soft)"
+          >
+            <div class="product-shell">
+              <div class="product-top">
+                <div>
+                  <span class="product-badge">
+                    <img src="assets/icon-sns-trend-catcher.png" alt="" />
+                    SNS Trend Catcher
+                    <span class="ver">v0.6.10</span>
+                  </span>
+                  <p class="product-tag">트렌드 수집</p>
+                  <h2>키워드 하나로 6개 플랫폼을 <span class="nb">한·영·중</span> 동시 검색</h2>
+                  <p class="product-desc">
+                    같은 주제라도 언어마다 도는 이야기가 다릅니다. 한국어·영어·중국어로 나눠
+                    동시에 검색해, 공개 게시물의 지표와 원문을 팝업에 바로 펼치고 CSV로 내보냅니다.
+                  </p>
+                  <div class="chips">
+                    <span class="chip">X</span>
+                    <span class="chip">Reddit</span>
+                    <span class="chip">YouTube</span>
+                    <span class="chip">샤오홍슈</span>
+                    <span class="chip">TikTok</span>
+                    <span class="chip">Instagram 해시태그</span>
+                  </div>
+                  <div class="product-cta">
+                    <a
+                      class="btn btn-store"
+                      data-store="sns-trend-catcher"
+                      href="https://chromewebstore.google.com/detail/__SNS_TREND_CATCHER_ID__"
+                    >
+                      Chrome에 추가
+                    </a>
+                    <span class="cta-note"><b>무료</b> · 누구나 설치 가능</span>
+                  </div>
+                </div>
+                <div class="flow">
+                  <p class="flow-title">동작</p>
+                  <ol>
+                    <li><b>키워드 입력</b> — 한·영·중을 한 번에 던진다</li>
+                    <li><b>공개 검색 페이지 수집</b> — 게시물 URL·본문·공개 지표·발행 시각</li>
+                    <li><b>임계치 필터</b> — 좋아요·조회수 기준 미달은 걸러낸다</li>
+                    <li><b>CSV 내보내기</b> — 선택 시 온디바이스 한국어 번역</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="product-feats">
+                <div class="feat">
+                  <h4>완전 독립형</h4>
+                  <p>서버·API 키가 없습니다. 외부 전송 경로 자체가 존재하지 않습니다.</p>
+                </div>
+                <div class="feat">
+                  <h4>온디바이스 번역</h4>
+                  <p>Chrome 내장 Translator API로 기기 안에서 번역합니다. 원문도 번역문도 나가지 않습니다.</p>
+                </div>
+                <div class="feat">
+                  <h4>공개 게시물만</h4>
+                  <p>비공개 콘텐츠·DM·계정 정보·로그인 토큰에는 접근하지 않습니다.</p>
+                </div>
+              </div>
+            </div>
+          </article>
 
-    <h2>5. 문의</h2>
-    <p class="muted">artaroam3@gmail.com</p>
+          <!-- ---- Catch Cat ---- -->
+          <article
+            class="product"
+            id="catch-cat"
+            style="--brand-c: var(--cat); --tint: var(--cat-soft)"
+          >
+            <div class="product-shell">
+              <div class="product-top">
+                <div>
+                  <span class="product-badge">
+                    <img src="assets/icon-catch-cat.png" alt="" />
+                    Catch Cat
+                    <span class="ver">v0.1.0</span>
+                  </span>
+                  <p class="product-tag">시딩 컨택 리스트</p>
+                  <h2>팔로워만 있는 목록은 <span class="nb">리스트가 아닙니다</span></h2>
+                  <p class="product-desc">
+                    시딩 리스트의 값어치는 &ldquo;연락할 수 있는가&rdquo;에서 나옵니다. 그래서
+                    후보를 좁힌 뒤 프로필을 한 번 더 파서, <strong>공개된 컨택 이메일과
+                    링크인바이오</strong>까지 붙여 CSV로 냅니다.
+                  </p>
+                  <div class="chips">
+                    <span class="chip">TikTok</span>
+                    <span class="chip">Instagram</span>
+                    <span class="chip">YouTube</span>
+                    <span class="chip">X</span>
+                    <span class="chip">네이버</span>
+                  </div>
+                  <div class="product-cta">
+                    <a
+                      class="btn btn-store"
+                      data-store="catch-cat"
+                      href="https://chromewebstore.google.com/detail/__CATCH_CAT_ID__"
+                    >
+                      Chrome에 추가
+                    </a>
+                    <span class="cta-note"><b>비공개 배포</b> · 링크를 아는 사람만 설치</span>
+                  </div>
+                </div>
+                <div class="flow">
+                  <p class="flow-title">2단계 파이프라인</p>
+                  <ol>
+                    <li><b>탐색</b> — 키워드 × 플랫폼 검색으로 크리에이터 후보를 모은다</li>
+                    <li><b>프로파일</b> — 후보 프로필을 다시 열어 팔로워·바이오·컨택을 캔다</li>
+                    <li><b>정리</b> — 시딩 적합도 점수를 매겨 표와 CSV로</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="product-feats">
+                <div class="feat">
+                  <h4>마이크로 티어에 가점</h4>
+                  <p>시딩은 무상 발송이라 나노·마이크로에서 ROI가 납니다. 팔로워가 많을수록 높은 점수가 아닙니다.</p>
+                </div>
+                <div class="feat">
+                  <h4>숨긴 값은 그대로 둔다</h4>
+                  <p>YouTube 채널 이메일처럼 캡차 뒤에 있는 값은 풀지 않고 &ldquo;확인 불가&rdquo;로 표시합니다.</p>
+                </div>
+                <div class="feat">
+                  <h4>왜 잡혔는지 남긴다</h4>
+                  <p>키워드에 걸린 대표 게시물을 함께 보여줘, 톤이 맞는지 눈으로 확인할 수 있습니다.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
 
-    <hr />
+      <!-- ================= 비교 ================= -->
+      <section class="section tinted" id="compare">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="section-label">선택 기준</p>
+            <h2>언제 무엇을 쓰나</h2>
+            <p class="section-lede">
+              둘 다 키워드로 시작하지만, 남는 결과의 단위가 다릅니다.
+              <strong>게시물이 남으면 트렌드, 사람이 남으면 시딩</strong>입니다.
+            </p>
+          </div>
+          <div class="table-scroll">
+            <table class="cmp">
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col" class="th-sns">SNS Trend Catcher</th>
+                  <th scope="col" class="th-cat">Catch Cat</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">무엇을 찾나</th>
+                  <td>지금 무슨 이야기가 도는가</td>
+                  <td>누구에게 연락할 것인가</td>
+                </tr>
+                <tr>
+                  <th scope="row">결과 단위</th>
+                  <td>게시물 · 영상</td>
+                  <td>크리에이터 계정</td>
+                </tr>
+                <tr>
+                  <th scope="row">플랫폼</th>
+                  <td>X · Reddit · YouTube · 샤오홍슈 · TikTok · Instagram</td>
+                  <td>TikTok · Instagram · YouTube · X · 네이버</td>
+                </tr>
+                <tr>
+                  <th scope="row">언어</th>
+                  <td>한 · 영 · 중 동시 검색</td>
+                  <td>키워드 언어로 타겟 지역을 추정</td>
+                </tr>
+                <tr>
+                  <th scope="row">컨택 정보</th>
+                  <td>수집하지 않음</td>
+                  <td>공개 이메일 · 링크인바이오 · 문의 폼</td>
+                </tr>
+                <tr>
+                  <th scope="row">쓰는 때</th>
+                  <td>기획 전 리서치 · VOC · 이슈 모니터링</td>
+                  <td>시딩·협업 제안 전 컨택 리스트 작성</td>
+                </tr>
+                <tr>
+                  <th scope="row">배포 범위</th>
+                  <td>Chrome 웹스토어 공개</td>
+                  <td>Chrome 웹스토어 비공개(Unlisted)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-    <h1>SNS Trend Catcher — Privacy Policy (English)</h1>
-    <p>
-      SNS Trend Catcher is fully standalone and <strong>does not transmit any collected data
-      to any external server.</strong>
-    </p>
-    <h2>1. Data we access</h2>
-    <p>
-      Only when you click "Run" in the popup, the extension reads public post metadata from
-      X and Reddit search results (post URL, title/body text, public author handle, public
-      metrics such as likes/views/score, published time) for your keyword. It does not access
-      private content, DMs, account info, or login tokens.
-    </p>
-    <h2>2. Use &amp; storage</h2>
-    <p>
-      All processing happens on your device. Results are shown in the popup and saved only as a
-      CSV file when you explicitly download it. Threshold options are stored in
-      <code>chrome.storage.local</code> on your device.
-    </p>
-    <h2>3. Sharing</h2>
-    <p>
-      None. No data is sent to the developer or any third party; nothing is sold, brokered, or
-      shared. No analytics, ad SDKs, or telemetry. Not used for creditworthiness or lending.
-    </p>
-    <h2>4. Contact</h2>
-    <p class="muted">artaroam3@gmail.com</p>
+      <!-- ================= 개인정보처리방침 ================= -->
+      <section class="section" id="privacy">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="section-label">법적 고지</p>
+            <h2>개인정보처리방침</h2>
+            <p class="section-lede">
+              확장마다 읽는 데이터가 달라 방침도 따로 둡니다. 특히 Catch Cat 은
+              <strong>공개된 이메일 주소를 결과에 포함</strong>하므로, 무엇을 왜 읽는지 별도로 밝힙니다.
+            </p>
+          </div>
+          <div class="grid-2">
+            <a
+              class="legal-card"
+              href="privacy/sns-trend-catcher.html"
+              style="--brand-c: var(--sns)"
+            >
+              <div class="row">
+                <img src="assets/icon-sns-trend-catcher.png" alt="" />
+                <h3>SNS Trend Catcher</h3>
+              </div>
+              <p>공개 게시물 메타데이터만 읽고 외부로 전송하지 않습니다. 권한 항목별 사용 목적 포함.</p>
+              <span class="go">방침 읽기 <span class="arw" aria-hidden="true">→</span></span>
+            </a>
+            <a class="legal-card" href="privacy/catch-cat.html" style="--brand-c: var(--cat)">
+              <div class="row">
+                <img src="assets/icon-catch-cat.png" alt="" />
+                <h3>Catch Cat</h3>
+              </div>
+              <p>공개 프로필의 컨택 이메일을 포함합니다. 수집 항목·미우회 원칙·이용자 책임을 명시합니다.</p>
+              <span class="go">방침 읽기 <span class="arw" aria-hidden="true">→</span></span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <a class="brand" href="./">
+              <img class="brand-mark" src="assets/cat.png" alt="" />
+              <span class="brand-text">Catcher Tools</span>
+            </a>
+            <p class="foot-note">
+              개인이 만들어 개인 업무 효율화에 쓰는 비상업적 도구입니다.
+              법인이 운영하는 서비스가 아닙니다.
+            </p>
+          </div>
+          <div class="foot-links">
+            <a href="privacy/sns-trend-catcher.html">SNS Trend Catcher 방침</a>
+            <a href="privacy/catch-cat.html">Catch Cat 방침</a>
+            <a class="foot-social" href="https://www.linkedin.com/in/seun-park-ux?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.59 0 4.25 2.36 4.25 5.44v6.3zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a>
+            <a href="mailto:artaroam3@gmail.com">문의</a>
+          </div>
+        </div>
+        <p class="copy">
+          문의 <a class="copy-link" href="mailto:artaroam3@gmail.com">artaroam3@gmail.com</a>
+          <span class="copy-sep">·</span>
+          <a class="foot-social" href="https://www.linkedin.com/in/seun-park-ux?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.59 0 4.25 2.36 4.25 5.44v6.3zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var head = document.getElementById("siteHead");
+        var onScroll = function () {
+          head.classList.toggle("is-stuck", window.scrollY > 8);
+        };
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+      })();
+
+      /* 히어로 배경 블롭 — 포인터를 따라 아주 얕게 시차 이동.
+         모션 최소화 설정이면 아무것도 하지 않는다. */
+      (function () {
+        var bg = document.getElementById("heroBg");
+        if (!bg) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (window.matchMedia("(hover: none)").matches) return;
+
+        var tx = 0, ty = 0, raf = null;
+        function apply() {
+          raf = null;
+          bg.style.setProperty("--mx", tx.toFixed(3));
+          bg.style.setProperty("--my", ty.toFixed(3));
+        }
+        window.addEventListener(
+          "pointermove",
+          function (e) {
+            tx = (e.clientX / window.innerWidth) * 2 - 1;
+            ty = (e.clientY / window.innerHeight) * 2 - 1;
+            if (!raf) raf = requestAnimationFrame(apply);
+          },
+          { passive: true }
+        );
+      })();
+
+      /* 웹스토어 Extension ID 가 아직 안 박힌 CTA 는 '준비 중' 상태로 잠근다.
+         게시 후에는 href 의 __*_ID__ 자리만 실제 ID 로 바꾸면 자동으로 활성화된다. */
+      (function () {
+        document.querySelectorAll("a[data-store]").forEach(function (a) {
+          if (a.getAttribute("href").indexOf("__") === -1) {
+            a.setAttribute("target", "_blank");
+            a.setAttribute("rel", "noopener");
+            return;
+          }
+          a.removeAttribute("href");
+          a.setAttribute("aria-disabled", "true");
+          a.textContent = "웹스토어 등록 준비 중";
+        });
+      })();
+
+      /* 스크롤 리빌 — 뷰포트에 들어오면 순차 등장 */
+      (function () {
+        var root = document.documentElement;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce || !("IntersectionObserver" in window)) {
+          root.classList.remove("js-reveal");
+          return;
+        }
+
+        var groups = [
+          ".section-head",
+          ".grid-3 > .card",
+          ".product-shell",
+          ".table-scroll",
+          ".grid-2 > .legal-card",
+          ".doc-hero .product-badge",
+          ".doc-hero h1",
+          ".doc > h2",
+          ".site-foot .foot-grid"
+        ];
+        groups.forEach(function (sel) {
+          document.querySelectorAll(sel).forEach(function (el) {
+            el.setAttribute("data-reveal", "");
+          });
+        });
+
+        // 형제 단위로 스태거 지연 부여
+        document.querySelectorAll(".grid-3, .grid-2, .product-feats").forEach(function (wrap) {
+          Array.prototype.forEach.call(wrap.children, function (el, i) {
+            el.setAttribute("data-reveal", "");
+            el.style.setProperty("--rd", i * 90 + "ms");
+          });
+        });
+
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              e.target.classList.add("is-in");
+              io.unobserve(e.target);
+            });
+          },
+          { rootMargin: "0px 0px -12% 0px", threshold: 0.12 }
+        );
+        document.querySelectorAll("[data-reveal]").forEach(function (el) {
+          io.observe(el);
+        });
+
+        // 첫 화면에 이미 보이는 건 즉시 표시
+        requestAnimationFrame(function () {
+          document.querySelectorAll("[data-reveal]").forEach(function (el) {
+            if (el.getBoundingClientRect().top < window.innerHeight * 0.9) el.classList.add("is-in");
+          });
+        });
+      })();
+    </script>
   </body>
 </html>
