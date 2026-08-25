@@ -29,33 +29,31 @@ vercel.json                       Vercel 정적 배포 설정
 두 곳에서 서빙된다. **canonical 은 Vercel** 이고, GitHub Pages 는 미러다
 (같은 HTML 이 `<link rel="canonical">` 로 Vercel 을 가리키므로 중복 색인이 정리된다).
 
-- Vercel: `https://catcher-tools.vercel.app`
-- GitHub Pages: `https://sandy-seize.github.io/sns-trend-catcher-privacy/`
+- **`https://catcher-tools.vercel.app`** (Vercel 프로젝트 `catcher-tools`, 팀 `sandys-projects-5cc89e5f`)
 
-> ⚠️ GitHub Pages 는 계정 이전 시 옛 주소로 리다이렉트하지 않는다.
-> 이 repo 는 `sandy-pp` → `sandy-seize` 로 이전됐으므로 `sandy-pp.github.io/...` 는 404 다.
+GitHub Pages 미러는 없다. `sns-trend-catcher-privacy`·`catch-cat-privacy` repo 는 2026-08-25 삭제됐다.
+
+> ⚠️ 배포가 `UNKNOWN` 으로 멈추면 **git 커밋 작성자**를 본다. 이 폴더가 git repo 라
+> Vercel CLI 가 커밋 메타데이터를 함께 보내는데, author 가 Vercel 팀 멤버가 아니면
+> `BLOCKED`(TEAM_ACCESS_REQUIRED) 로 죽는다. author 는 `artaroam3@gmail.com` 이어야 한다.
 
 ## 웹스토어 CTA
 
-랜딩의 제품 CTA 는 `index.html` 안에 placeholder 로 들어 있다.
+랜딩의 제품 CTA 는 `index.html` 안에 링크로 들어 있다.
 
-```html
-href="https://chromewebstore.google.com/detail/__SNS_TREND_CATCHER_ID__"
-href="https://chromewebstore.google.com/detail/__CATCH_CAT_ID__"
-```
+| 제품 | 상태 |
+|---|---|
+| SNS Trend Catcher | **게시 완료.** `chromewebstore.google.com/detail/sns-trend-catcher/glfiaihellkfenodoimhhmdhiblpkjhj` 로 연결됨 |
+| Catch Cat | 미게시. `__CATCH_CAT_ID__` placeholder 상태 |
 
-두 확장 모두 **아직 웹스토어에 게시 전이라 Extension ID 가 없다.** ID 가 안 박힌 CTA 는
-스크립트가 자동으로 `웹스토어 등록 준비 중` 비활성 상태로 잠근다.
-게시 후 `__..._ID__` 자리만 실제 ID 로 바꾸면 그대로 활성화된다.
+ID 가 안 박힌 CTA 는 스크립트가 자동으로 `웹스토어 등록 준비 중` 비활성 상태로 잠근다.
+게시 후 `href` 의 `__..._ID__` 자리를 실제 스토어 URL 로 바꾸면 그대로 활성화된다.
 
 ## 배포
 
 ```bash
-# Vercel (canonical)
 vercel deploy --prod --yes
 
-# GitHub Pages (미러) — main 에 push 하면 자동 반영
-git push origin main
 ```
 
 ## 문서 갱신 시 주의
