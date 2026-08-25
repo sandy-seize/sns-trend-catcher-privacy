@@ -7,7 +7,7 @@
     <meta name="description" content="SNS Trend Catcher 개인정보처리방침. 공개 게시물 메타데이터만 읽고 어떤 외부 서버로도 전송하지 않습니다. 권한 항목별 사용 목적과 영문 정책을 함께 제공합니다." />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="../assets/icon-sns-trend-catcher.png" />
-    <link rel="stylesheet" href="../assets/style.css?v=20260825d" />
+    <link rel="stylesheet" href="../assets/style.css?v=20260825e" />
     <script>document.documentElement.classList.add("js-reveal");</script>
     <link rel="canonical" href="https://catcher-tools.vercel.app/privacy/sns-trend-catcher.html" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -323,6 +323,31 @@
             if (el.getBoundingClientRect().top < window.innerHeight * 0.9) el.classList.add("is-in");
           });
         });
+      })();
+
+      /* iOS Safari 는 user-scalable=no 를 접근성 이유로 무시한다.
+         핀치줌은 gesture 이벤트를 막아야 실제로 차단된다. */
+      (function () {
+        ["gesturestart", "gesturechange", "gestureend"].forEach(function (t) {
+          document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false });
+        });
+        // 두 손가락 이상이면 확대 제스처로 보고 막는다 (한 손가락 스크롤은 그대로).
+        document.addEventListener(
+          "touchmove",
+          function (e) { if (e.touches.length > 1) e.preventDefault(); },
+          { passive: false },
+        );
+        // 더블탭 확대 (touch-action 이 안 먹는 구형 대비)
+        var last = 0;
+        document.addEventListener(
+          "touchend",
+          function (e) {
+            var now = Date.now();
+            if (now - last <= 300) e.preventDefault();
+            last = now;
+          },
+          { passive: false },
+        );
       })();
     </script>
   </body>

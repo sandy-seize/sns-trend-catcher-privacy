@@ -7,7 +7,7 @@
     <meta name="description" content="키워드 하나로 소셜 트렌드와 시딩 후보 크리에이터를 잡아오는 크롬 확장 두 개. 서버 없이 내 브라우저 안에서만 돌고, 결과는 CSV로 나옵니다." />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="assets/cat.png" />
-    <link rel="stylesheet" href="assets/style.css?v=20260825d" />
+    <link rel="stylesheet" href="assets/style.css?v=20260825e" />
     <script>document.documentElement.classList.add("js-reveal");</script>
     <link rel="canonical" href="https://catcher-tools.vercel.app/" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -537,6 +537,31 @@
             if (el.getBoundingClientRect().top < window.innerHeight * 0.9) el.classList.add("is-in");
           });
         });
+      })();
+
+      /* iOS Safari 는 user-scalable=no 를 접근성 이유로 무시한다.
+         핀치줌은 gesture 이벤트를 막아야 실제로 차단된다. */
+      (function () {
+        ["gesturestart", "gesturechange", "gestureend"].forEach(function (t) {
+          document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false });
+        });
+        // 두 손가락 이상이면 확대 제스처로 보고 막는다 (한 손가락 스크롤은 그대로).
+        document.addEventListener(
+          "touchmove",
+          function (e) { if (e.touches.length > 1) e.preventDefault(); },
+          { passive: false },
+        );
+        // 더블탭 확대 (touch-action 이 안 먹는 구형 대비)
+        var last = 0;
+        document.addEventListener(
+          "touchend",
+          function (e) {
+            var now = Date.now();
+            if (now - last <= 300) e.preventDefault();
+            last = now;
+          },
+          { passive: false },
+        );
       })();
     </script>
   </body>
