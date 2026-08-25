@@ -131,47 +131,43 @@
           </p>
 
           <h2 id="s4">4. 권한</h2>
+          <div class="callout">
+            <p>
+              본 익스텐션은 <strong>어떤 사이트 접근 권한도 없는 상태로 설치</strong>됩니다.
+              사이트 권한은 <code>optional_host_permissions</code> 으로만 선언되어 있어, 사용자가
+              수집 소스를 켜거나 &ldquo;수집 실행&rdquo;을 누르는 시점에 브라우저가 직접 허용을
+              묻습니다. 허용한 소스의 사이트에만 접근하며, Chrome 설정에서 언제든 회수할 수 있고
+              회수되면 해당 소스는 자동으로 건너뜁니다.
+            </p>
+          </div>
+          <h3>설치 시 부여</h3>
           <div class="doc-table-scroll">
             <table class="doc-table">
               <thead>
-                <tr>
-                  <th scope="col">권한</th>
-                  <th scope="col">사용 목적</th>
-                </tr>
+                <tr><th scope="col">권한</th><th scope="col">사용 목적</th></tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><code>storage</code></td>
-                  <td>임계치 옵션을 기기에 저장</td>
-                </tr>
+                <tr><td><code>storage</code></td><td>임계치 옵션을 기기에 저장</td></tr>
                 <tr>
                   <td><code>scripting</code></td>
-                  <td>X·YouTube·샤오홍슈·TikTok 검색 페이지에서 공개 게시물·영상 추출</td>
+                  <td>허용된 검색 페이지에서 공개 게시물·영상 추출 (사이트 권한이 있어야 실제 동작)</td>
                 </tr>
-                <tr>
-                  <td><code>x.com</code></td>
-                  <td>X 검색 페이지 추출</td>
-                </tr>
-                <tr>
-                  <td><code>reddit.com</code></td>
-                  <td>Reddit 공식 search.json 호출</td>
-                </tr>
-                <tr>
-                  <td><code>youtube.com</code></td>
-                  <td>YouTube 검색 결과 파싱 (로그인 불필요)</td>
-                </tr>
-                <tr>
-                  <td><code>xiaohongshu.com</code></td>
-                  <td>샤오홍슈 검색 노트 추출 (실험, 본인 로그인 세션)</td>
-                </tr>
-                <tr>
-                  <td><code>tiktok.com</code></td>
-                  <td>TikTok 검색 영상 추출 (실험, 본인 로그인 세션)</td>
-                </tr>
-                <tr>
-                  <td><code>instagram.com</code></td>
-                  <td>Instagram 해시태그 게시물 추출 (실험, 본인 로그인 세션)</td>
-                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>선택적 사이트 권한 — 해당 소스를 켤 때만 요청</h3>
+          <div class="doc-table-scroll">
+            <table class="doc-table">
+              <thead>
+                <tr><th scope="col">사이트</th><th scope="col">사용 목적</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>x.com</code></td><td>X 검색 페이지 추출</td></tr>
+                <tr><td><code>reddit.com</code></td><td>Reddit 공식 search.json 호출</td></tr>
+                <tr><td><code>youtube.com</code></td><td>YouTube 검색 결과 파싱 (로그인 불필요)</td></tr>
+                <tr><td><code>xiaohongshu.com</code></td><td>샤오홍슈 검색 노트 추출 (실험, 본인 로그인 세션)</td></tr>
+                <tr><td><code>tiktok.com</code></td><td>TikTok 검색 영상 추출 (실험, 본인 로그인 세션)</td></tr>
+                <tr><td><code>instagram.com</code></td><td>Instagram 해시태그 게시물 추출 (실험, 본인 로그인 세션)</td></tr>
               </tbody>
             </table>
           </div>
@@ -208,14 +204,22 @@
               stay on your device and are never sent to any server.
             </p>
 
-            <h2>3. Sharing</h2>
+            <h2>3. Site permissions</h2>
+            <p>
+              The extension installs with <strong>no site access at all</strong>. Host access is
+              declared only under <code>optional_host_permissions</code> and is requested by the
+              browser when you enable a source or press Run. It reaches only the sites you granted,
+              and you can revoke them at any time in Chrome settings — a revoked source is skipped.
+            </p>
+
+            <h2>4. Sharing</h2>
             <p>
               None. No data is sent to the developer or any third party; nothing is sold, brokered,
               or shared. No analytics, ad SDKs, or telemetry. Not used for creditworthiness or
               lending.
             </p>
 
-            <h2>4. Contact</h2>
+            <h2>5. Contact</h2>
             <p><a href="mailto:artaroam3@gmail.com">artaroam3@gmail.com</a></p>
           </section>
 
