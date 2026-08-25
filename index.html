@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SNS Trend Catcher — 개인정보처리방침 / Privacy Policy</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 40px 20px 80px;
+        color: #2c2429;
+        line-height: 1.7;
+      }
+      h1 { font-size: 24px; }
+      h2 { font-size: 18px; margin-top: 32px; }
+      .muted { color: #8a7f85; font-size: 14px; }
+      code { background: #f5eef1; padding: 1px 5px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <h1>SNS Trend Catcher — 개인정보처리방침</h1>
+    <p class="muted">최종 업데이트: 2026-06-09 · 버전 0.3.0</p>
+
+    <p>
+      SNS Trend Catcher(이하 "본 익스텐션")는 <strong>완전 독립형</strong>으로 동작하며,
+      수집한 데이터를 <strong>어떤 외부 서버로도 전송하지 않습니다.</strong>
+    </p>
+
+    <h2>1. 수집하는 정보</h2>
+    <p>
+      사용자가 팝업에서 "수집 실행"을 직접 누른 시점에만, 입력한 키워드로 검색된
+      <strong>X · Reddit 의 공개 게시물 메타데이터</strong>(게시물 URL, 제목·본문 텍스트,
+      공개 작성자 핸들, 공개 메트릭(좋아요·조회수·score), 발행 시각)를 읽습니다.
+      비공개 콘텐츠·DM·계정 정보·로그인 토큰은 접근하지 않습니다.
+    </p>
+
+    <h2>2. 정보의 사용·저장</h2>
+    <ul>
+      <li>읽어온 게시물은 <strong>사용자 기기 안에서만</strong> 처리되어 팝업에 표시됩니다.</li>
+      <li>사용자가 명시적으로 "CSV 다운로드"를 누르면, 그 결과가 사용자 기기에 CSV 파일로 저장됩니다.</li>
+      <li>임계치 등 옵션 값은 <code>chrome.storage.local</code>(사용자 기기)에만 저장됩니다.</li>
+    </ul>
+
+    <h2>3. 정보의 전송·공유</h2>
+    <p>
+      <strong>없습니다.</strong> 본 익스텐션은 개발자 또는 제3자의 서버로 어떤 데이터도 전송하지 않으며,
+      데이터를 판매·중개·공유하지 않습니다. 외부 분석 도구·광고 SDK·텔레메트리를 일절 포함하지 않습니다.
+      신용도 판단이나 대출 목적으로 데이터를 사용·전송하지 않습니다.
+    </p>
+
+    <h2>4. 권한</h2>
+    <ul>
+      <li><code>storage</code> — 임계치 옵션을 기기에 저장</li>
+      <li><code>scripting</code>, <code>https://x.com/*</code> — X 검색 페이지에서 공개 게시물 추출</li>
+      <li><code>https://www.reddit.com/*</code> — Reddit 공식 search.json 호출</li>
+    </ul>
+
+    <h2>5. 문의</h2>
+    <p class="muted">artaroam3@gmail.com</p>
+
+    <hr />
+
+    <h1>SNS Trend Catcher — Privacy Policy (English)</h1>
+    <p>
+      SNS Trend Catcher is fully standalone and <strong>does not transmit any collected data
+      to any external server.</strong>
+    </p>
+    <h2>1. Data we access</h2>
+    <p>
+      Only when you click "Run" in the popup, the extension reads public post metadata from
+      X and Reddit search results (post URL, title/body text, public author handle, public
+      metrics such as likes/views/score, published time) for your keyword. It does not access
+      private content, DMs, account info, or login tokens.
+    </p>
+    <h2>2. Use &amp; storage</h2>
+    <p>
+      All processing happens on your device. Results are shown in the popup and saved only as a
+      CSV file when you explicitly download it. Threshold options are stored in
+      <code>chrome.storage.local</code> on your device.
+    </p>
+    <h2>3. Sharing</h2>
+    <p>
+      None. No data is sent to the developer or any third party; nothing is sold, brokered, or
+      shared. No analytics, ad SDKs, or telemetry. Not used for creditworthiness or lending.
+    </p>
+    <h2>4. Contact</h2>
+    <p class="muted">artaroam3@gmail.com</p>
+  </body>
+</html>
