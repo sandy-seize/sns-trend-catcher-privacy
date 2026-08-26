@@ -2,12 +2,12 @@
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>SNS Trend Catcher 개인정보처리방침 — Catcher Tools</title>
     <meta name="description" content="SNS Trend Catcher 개인정보처리방침. 공개 게시물 메타데이터만 읽고 어떤 외부 서버로도 전송하지 않습니다. 권한 항목별 사용 목적과 영문 정책을 함께 제공합니다." />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="../assets/icon-sns-trend-catcher.png" />
-    <link rel="stylesheet" href="../assets/style.css?v=20260825e" />
+    <link rel="stylesheet" href="../assets/style.css?v=20260826b" />
     <script>document.documentElement.classList.add("js-reveal");</script>
     <link rel="canonical" href="https://catcher-tools.vercel.app/privacy/sns-trend-catcher.html" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -55,7 +55,7 @@
         </a>
         <nav class="nav" aria-label="주요">
           <a href="../#sns-trend-catcher">SNS Trend Catcher</a>
-          <a href="../#catch-cat">Catch Cat</a>
+          <a href="../#catch-cat">SNS Catch Cat</a>
           <a class="nav-social" href="https://www.linkedin.com/in/seun-park-ux?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.59 0 4.25 2.36 4.25 5.44v6.3zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
         </nav>
       </div>
@@ -225,7 +225,7 @@
 
           <div class="doc-foot">
             <p>개인이 운영하는 비상업적 도구입니다.</p>
-            <a class="btn btn-ghost btn-sm" href="catch-cat.html">Catch Cat 방침 보기 →</a>
+            <a class="btn btn-ghost btn-sm" href="catch-cat.html">SNS Catch Cat 방침 보기 →</a>
           </div>
         </article>
       </div>
@@ -246,7 +246,7 @@
           </div>
           <div class="foot-links">
             <a href="../">홈</a>
-            <a href="catch-cat.html">Catch Cat 방침</a>
+            <a href="catch-cat.html">SNS Catch Cat 방침</a>
             <a class="foot-social" href="https://www.linkedin.com/in/seun-park-ux?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.59 0 4.25 2.36 4.25 5.44v6.3zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a>
             <a href="mailto:artaroam3@gmail.com">문의</a>
           </div>
@@ -325,30 +325,6 @@
         });
       })();
 
-      /* iOS Safari 는 user-scalable=no 를 접근성 이유로 무시한다.
-         핀치줌은 gesture 이벤트를 막아야 실제로 차단된다. */
-      (function () {
-        ["gesturestart", "gesturechange", "gestureend"].forEach(function (t) {
-          document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false });
-        });
-        // 두 손가락 이상이면 확대 제스처로 보고 막는다 (한 손가락 스크롤은 그대로).
-        document.addEventListener(
-          "touchmove",
-          function (e) { if (e.touches.length > 1) e.preventDefault(); },
-          { passive: false },
-        );
-        // 더블탭 확대 (touch-action 이 안 먹는 구형 대비)
-        var last = 0;
-        document.addEventListener(
-          "touchend",
-          function (e) {
-            var now = Date.now();
-            if (now - last <= 300) e.preventDefault();
-            last = now;
-          },
-          { passive: false },
-        );
-      })();
     </script>
   </body>
 </html>
