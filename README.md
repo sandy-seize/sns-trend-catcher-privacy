@@ -43,7 +43,7 @@ GitHub Pages 미러는 없다. `sns-trend-catcher-privacy`·`catch-cat-privacy` 
 
 | 제품 | 상태 |
 |---|---|
-| SNS Trend Catcher | **게시 완료(스토어 버전 v0.6.2).** `chromewebstore.google.com/detail/sns-trend-catcher/glfiaihellkfenodoimhhmdhiblpkjhj` 로 연결됨. v0.6.11 은 심사 중이라 랜딩 문구도 v0.6.2 기준으로 적어 둔다 |
+| SNS Trend Catcher | **게시 완료(스토어 버전 v0.6.2, 2026-07-10 갱신 — 2026-08-27 스토어 실물 확인).** `chromewebstore.google.com/detail/sns-trend-catcher/glfiaihellkfenodoimhhmdhiblpkjhj` 로 연결됨. 0.6.11 은 승인된 적 없고, 0.7.0 은 설명 키워드 스팸으로 두 번 거부됐다(사유·대응은 확장 리포의 STORE_LISTING §0). 대기 중인 건 v0.8.1 이므로 랜딩 문구는 **게시본 v0.6.2 기준 + 대기본은 0.8.1 로** 적는다 |
 | SNS Catch Cat | **게시 완료(공개, 2026-08-26).** `https://chromewebstore.google.com/detail/catch-cat/ofpdkdpahkmkcldaboofcfjkgikfaddd` 로 연결됨 |
 
 ID 가 안 박힌 CTA 는 스크립트가 자동으로 `웹스토어 등록 준비 중` 비활성 상태로 잠근다.
